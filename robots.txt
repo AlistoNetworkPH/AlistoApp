@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dacortezalistoapp.github.io/AlistoApp/sitemap.xml
+Sitemap: https://alistonetworkph.github.io/AlistoApp/sitemap.xml
