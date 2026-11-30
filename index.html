@@ -1243,6 +1243,362 @@
       .aa-emu-viewport { height: 142px; }
     }
 
+  
+    /* ---- ALISTO APP FLAGSHIP CONVERSION & HERO UPGRADE ---- */
+    /* Enforce clean alternating Midnight / Slate band contrast down the entire page */
+    section.hero { background-color: #060b16 !important; }
+    section#live-simulator {
+      background:
+        radial-gradient(ellipse at top center, rgba(16, 185, 129, 0.14), transparent 56%),
+        linear-gradient(180deg, #0d1628 0%, #08101f 100%) !important;
+    }
+    section#verticals { background: #050912 !important; }
+    section#how-it-works {
+      position: relative;
+      padding: 64px 0;
+      border-top: 1px solid rgba(56, 189, 248, 0.24);
+      background:
+        radial-gradient(ellipse at top center, rgba(2, 132, 199, 0.12), transparent 56%),
+        linear-gradient(180deg, #0d1628 0%, #091120 100%) !important;
+    }
+    section#how-it-works::before {
+      content: "";
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      width: min(680px, 86%); height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), rgba(52, 211, 153, 0.55), transparent);
+      pointer-events: none;
+    }
+    section#safety {
+      background:
+        radial-gradient(ellipse at top center, rgba(56, 189, 248, 0.09), transparent 54%),
+        #050912 !important;
+    }
+    section#for-pros {
+      position: relative;
+      padding: 64px 0;
+      border-top: 1px solid rgba(251, 191, 36, 0.26);
+      background:
+        radial-gradient(ellipse at top center, rgba(251, 191, 36, 0.1), transparent 54%),
+        linear-gradient(180deg, #0d1628 0%, #08101f 100%) !important;
+    }
+    section#for-pros::before {
+      content: "";
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      width: min(680px, 86%); height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.62), rgba(52, 211, 153, 0.55), transparent);
+      pointer-events: none;
+    }
+    section#downloads {
+      background:
+        radial-gradient(ellipse at top center, rgba(16, 185, 129, 0.14), transparent 56%),
+        #050912 !important;
+    }
+
+    /* Mobile Jump Navigation Strip inside header */
+    .mobile-jump-nav {
+      display: none;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(6, 10, 20, 0.94);
+    }
+    .mobile-jump-inner {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      padding: 7px 0;
+    }
+    .mobile-jump-inner a {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px 4px; border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem; font-weight: 700; text-decoration: none;
+      color: #cbd5e1; background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: all 0.15s ease;
+    }
+    .mobile-jump-inner a:hover,
+    .mobile-jump-inner a:active {
+      color: #ffffff; border-color: rgba(52, 211, 153, 0.62);
+      background: rgba(5, 150, 105, 0.24);
+    }
+    .mobile-jump-inner a.is-cta {
+      color: #ffffff;
+      background: rgba(5, 150, 105, 0.28);
+      border-color: rgba(52, 211, 153, 0.64);
+    }
+
+    /* Hero 2-Column Layout + Live Corridor Status Panel */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-main { text-align: left; }
+    .hero-main .hero-lead { margin-left: 0 !important; margin-right: 0 !important; }
+    .hero-main .hero-actions { justify-content: flex-start !important; }
+    .hero-main .metrics { margin-left: 0 !important; margin-right: 0 !important; }
+
+    .hero-status-panel {
+      border-radius: 18px;
+      padding: 20px;
+      background:
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 56%),
+        linear-gradient(180deg, rgba(14, 23, 42, 0.94) 0%, rgba(7, 12, 24, 0.96) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), 0 0 28px rgba(16, 185, 129, 0.12);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .hsp-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      color: #6ee7b7;
+    }
+    .hsp-live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0; font-size: 0.64rem;
+    }
+    .hsp-live-dot {
+      width: 6px; height: 6px; border-radius: 999px; background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+    .hsp-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.02rem; font-weight: 800; color: #ffffff; line-height: 1.3;
+    }
+    .hsp-list {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .hsp-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 11px; border-radius: 10px;
+      background: rgba(6, 11, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.8rem; color: #cbd5e1;
+    }
+    .hsp-row strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: #ffffff; text-align: right;
+    }
+    .hsp-row strong.em { color: #6ee7b7; }
+    .hsp-row strong.am { color: #fde68a; }
+    .hsp-row strong.cy { color: #7dd3fc; }
+    .hsp-actions {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+      margin-top: 2px;
+    }
+    .hsp-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 10px; border-radius: 10px; text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; font-weight: 700; text-align: center;
+      color: #ffffff; background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      transition: all 0.16s ease;
+    }
+    .hsp-btn:hover { border-color: #38bdf8; background: rgba(2, 132, 199, 0.28); }
+    .hsp-btn.primary {
+      background: linear-gradient(135deg, #059669, #0284c7);
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+
+    /* How It Works 3-Step Flow + Why Alisto vs. Old Way */
+    #how-it-works .section-label {
+      color: #38bdf8 !important;
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .step-card {
+      padding: 20px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(15, 24, 44, 0.9) 0%, rgba(8, 13, 25, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 24px; border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; font-weight: 700;
+      color: #6ee7b7; background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+    }
+    .step-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.96rem; color: #ffffff; margin: 0;
+    }
+    .step-card p {
+      font-size: 0.85rem; color: #cbd5e1; line-height: 1.55; margin: 0;
+    }
+
+    .vs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .vs-card {
+      padding: 22px;
+      border-radius: 16px;
+      background: rgba(7, 11, 22, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .vs-card.is-alisto {
+      border-color: rgba(52, 211, 153, 0.46);
+      background:
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 58%),
+        rgba(8, 14, 27, 0.94);
+    }
+    .vs-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+    .vs-card.is-alisto .vs-tag { color: #6ee7b7; }
+    .vs-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.02rem; color: #ffffff; margin: 0;
+    }
+    .vs-list {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column; gap: 9px;
+      font-size: 0.84rem; color: #cbd5e1; line-height: 1.5;
+    }
+    .vs-list li {
+      padding-left: 18px; position: relative;
+    }
+    .vs-list li::before {
+      content: "×";
+      position: absolute; left: 0; top: 0;
+      font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      color: #f87171;
+    }
+    .vs-card.is-alisto .vs-list li::before {
+      content: "✓";
+      color: #34d399;
+    }
+
+    /* Skilled Pros Onboarding + Architect / Ecosystem Studio Card */
+    #for-pros .section-label {
+      color: #fde68a !important;
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+    .pros-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .pros-card {
+      padding: 24px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at top right, rgba(251, 191, 36, 0.12), transparent 58%),
+        linear-gradient(180deg, rgba(14, 23, 42, 0.92) 0%, rgba(7, 12, 24, 0.96) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .pros-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.08rem; color: #ffffff; margin: 0; line-height: 1.3;
+    }
+    .pros-card p {
+      font-size: 0.88rem; color: #cbd5e1; line-height: 1.55; margin: 0;
+    }
+    .pros-perks {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .pros-perk {
+      padding: 11px 12px; border-radius: 10px;
+      background: rgba(6, 11, 22, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.8rem; color: #e2e8f0; line-height: 1.45;
+    }
+    .pros-perk strong {
+      display: block; margin-bottom: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: #fde68a;
+    }
+    .pros-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto;
+    }
+
+    .studio-card {
+      padding: 24px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 58%),
+        #070d1b;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      display: flex; flex-direction: column; gap: 13px;
+    }
+    .studio-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      color: #38bdf8;
+    }
+    .studio-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.02rem; color: #ffffff; margin: 0;
+    }
+    .studio-card p {
+      font-size: 0.85rem; color: #cbd5e1; line-height: 1.55; margin: 0;
+    }
+    .studio-links {
+      display: flex; flex-direction: column; gap: 8px; margin-top: auto;
+    }
+    .studio-link-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 10px; text-decoration: none;
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #e2e8f0; font-size: 0.8rem; font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .studio-link-row span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; color: #38bdf8;
+    }
+    .studio-link-row:hover {
+      border-color: #38bdf8; color: #ffffff; background: rgba(2, 132, 199, 0.2);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .vs-grid { grid-template-columns: 1fr; }
+      .pros-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .mobile-jump-nav { display: block; }
+      section#how-it-works,
+      section#for-pros { padding: 46px 0; }
+      .pros-perks { grid-template-columns: 1fr; }
+      .pros-card, .studio-card, .vs-card, .step-card, .hero-status-panel { padding: 17px; }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .mobile-jump-nav { display: block; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      section#how-it-works,
+      section#for-pros { padding: 36px 0; }
+      .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .vs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .pros-grid { grid-template-columns: 1.1fr 0.9fr; gap: 12px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1313,13 +1669,24 @@
         </span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="#live-simulator">Live Demo</a>
         <a href="#verticals">Services</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#for-pros">For Pros</a>
         <a href="#safety">Safety</a>
         <a href="#downloads" class="nav-cta">Get the App</a>
       </nav>
     </div>
+      <nav class="mobile-jump-nav" aria-label="Quick Section Navigation">
+      <div class="wrap mobile-jump-inner">
+        <a href="#live-simulator">Live Demo</a>
+        <a href="#verticals">Services</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#for-pros">For Pros</a>
+        <a href="#downloads" class="is-cta">Get App</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
@@ -1329,6 +1696,8 @@
          ================================================================ -->
     <section class="hero">
       <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-main">
         <div class="pill-status">
           <span class="dot" aria-hidden="true"></span>
           Now available in Central Luzon • Expanding nationwide
@@ -1365,6 +1734,37 @@
             <div class="metric-label">Trust</div>
             <div class="metric-value">Verified people, live tracking</div>
           </div>
+        </div>
+                </div>
+          <aside class="hero-status-panel" aria-label="Region III Live Corridor Status">
+            <div class="hsp-head">
+              <span>REGION III DISPATCH CORRIDOR</span>
+              <span class="hsp-live-pill"><span class="hsp-live-dot" aria-hidden="true"></span>PILOT ACTIVE</span>
+            </div>
+            <div class="hsp-title">Built for Angeles City, Pampanga &amp; Central Luzon</div>
+            <div class="hsp-list">
+              <div class="hsp-row">
+                <span>Local Trades &amp; Home Pros</span>
+                <strong class="em">ACTIVE &bull; BOOK NOW</strong>
+              </div>
+              <div class="hsp-row">
+                <span>Pabili &amp; Multi-Stop Errands</span>
+                <strong class="em">ACTIVE &bull; LIVE GPS</strong>
+              </div>
+              <div class="hsp-row">
+                <span>Local Motorcycle Rides</span>
+                <strong class="am">CORRIDOR ROLLOUT</strong>
+              </div>
+              <div class="hsp-row">
+                <span>Native Android Releases</span>
+                <strong class="cy">API 36 &bull; HARDENED APK</strong>
+              </div>
+            </div>
+            <div class="hsp-actions">
+              <a href="#live-simulator" class="hsp-btn primary">Try Live Simulator &darr;</a>
+              <a href="#downloads" class="hsp-btn">Download APKs &darr;</a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -1556,6 +1956,61 @@
     <!-- ================================================================
          TRUST & SAFETY
          ================================================================ -->
+        <!-- ================================================================
+         HOW IT WORKS & WHY ALISTO VS. THE OLD WAY
+         ================================================================ -->
+    <section id="how-it-works">
+      <div class="wrap">
+        <div class="section-label">How Alisto Works</div>
+        <h2 class="section-title">From Request to Live GPS Arrival in 3 Clear Steps.</h2>
+        <p class="section-desc">
+          No bidding chaos, no mystery referrals, and no disappearing chat threads. Every job runs through verified dispatch with clear pricing before anyone rolls out.
+        </p>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Pick Service &amp; Schedule</h3>
+            <p>Choose Local Trades, Home Services, or Pabili Multi-Stop. Book immediately or schedule for a later time window with upfront pricing.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Matched to a Verified Nearby Pro</h3>
+            <p>Auto-dispatch sends a single-winner heads-up offer to vetted online contractors inside your area—preventing double-booking and race conditions.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Track Live GPS &amp; Settle Cleanly</h3>
+            <p>Watch your contractor approach on a live map from acceptance to arrival, with transparent receipt records and zero hidden markups.</p>
+          </article>
+        </div>
+
+        <div class="vs-grid">
+          <article class="vs-card">
+            <span class="vs-tag">THE OLD WAY</span>
+            <h3>Facebook Group Hunt &amp; Heavy Corporate Apps</h3>
+            <ul class="vs-list">
+              <li>Scrolling through unverified social media posts hoping someone reliable replies and actually shows up.</li>
+              <li>Unpredictable quotes that change once the technician arrives at your gate.</li>
+              <li>Zero live GPS visibility—stuck texting "Nasaan na po kayo?" for an hour.</li>
+              <li>Metro-first corporate apps that ignore regional cities or drain local workers with steep commissions.</li>
+            </ul>
+          </article>
+
+          <article class="vs-card is-alisto">
+            <span class="vs-tag">THE ALISTO WAY</span>
+            <h3>Hyperlocal, Verified &amp; Engineered for Region III</h3>
+            <ul class="vs-list">
+              <li>Vetted neighborhood technicians, tradespeople, and riders onboarded locally across Pampanga &amp; Central Luzon.</li>
+              <li>Upfront service pricing and clear Book Now / Schedule Later controls before you confirm.</li>
+              <li>Real-time Customer &amp; Contractor Drive HUD GPS tracking built on native Android apps.</li>
+              <li>Fair local unit economics built to give skilled constituents steady livelihood without ad wars.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="safety">
       <div class="wrap">
         <div class="section-label">Why people trust Alisto</div>
@@ -1586,6 +2041,69 @@
     <!-- ================================================================
          DOWNLOADS
          ================================================================ -->
+        <!-- ================================================================
+         FOR SKILLED PROS & LOCAL TRADES + ARCHITECT STUDIO CALLOUT
+         ================================================================ -->
+    <section id="for-pros">
+      <div class="wrap">
+        <div class="section-label">For Skilled Pros &amp; Local Riders</div>
+        <h2 class="section-title">Earn Directly in Your Own City — On Your Schedule.</h2>
+        <p class="section-desc">
+          Aircon technicians, licensed electricians, plumbers, handymen, and reliable errand riders across Angeles City, Mabalacat, San Fernando, and nearby municipalities—plug into real local demand with a Drive HUD built for the field.
+        </p>
+
+        <div class="pros-grid">
+          <article class="pros-card">
+            <h3>Built Around How Local Contractors Actually Work</h3>
+            <p>Toggle ONLINE when you are ready to take jobs and OFFLINE the second your shift ends—with instant heads-up offers, clear pickup pins, and an honest ledger.</p>
+            <div class="pros-perks">
+              <div class="pros-perk">
+                <strong>1-TAP ONLINE / OFFLINE</strong>
+                Full foreground control on Android so you only receive dispatches when you want them.
+              </div>
+              <div class="pros-perk">
+                <strong>BOOK NOW &amp; SCHEDULED</strong>
+                Fill immediate gaps today or lock in scheduled afternoon/weekend jobs ahead of time.
+              </div>
+              <div class="pros-perk">
+                <strong>FAIR SINGLE-WINNER LOCK</strong>
+                Once you accept a job, it locks cleanly to you—no wasted fuel racing another rider.
+              </div>
+              <div class="pros-perk">
+                <strong>DIRECT WALLET &amp; P2P</strong>
+                Clear credit ledger, operator top-up support, and fast local settlement visibility.
+              </div>
+            </div>
+            <div class="pros-actions">
+              <a href="#downloads" class="btn btn-primary">Download Contractor APK &darr;</a>
+              <a href="mailto:AlistoNetworkPH@gmail.com?subject=Alisto%20App%20Contractor%20Onboarding%20Inquiry" class="btn btn-ghost">Apply / Partner via Email</a>
+            </div>
+          </article>
+
+          <aside class="studio-card" aria-label="Alisto Network PH Studio">
+            <span class="studio-kicker">ARCHITECTED BY ALISTO NETWORK PH</span>
+            <h3>One Engineering Studio Behind Civic Safety &amp; Local Livelihood</h3>
+            <p>Alisto App is designed and engineered by <strong>DA Cortez</strong> (Founder &amp; Chief Systems Architect, Alisto Network PH)—built alongside <strong>Project Sentinel</strong>, our autonomous emergency rescue dispatch platform for Philippine LGUs.</p>
+            <p>Interested in bringing Alisto App to your barangay, municipality, or local trade guild?</p>
+            <div class="studio-links">
+              <a href="https://alistonetworkph.github.io/" class="studio-link-row">
+                Alisto Network PH (HQ)
+                <span>Visit Studio &rarr;</span>
+              </a>
+              <a href="https://devprojectsentinel.github.io/Project-Sentinel/" class="studio-link-row">
+                Project Sentinel (LGU Emergency Dispatch)
+                <span>Explore &rarr;</span>
+              </a>
+              <a href="https://alistonetworkph.github.io/#lgu-demo" class="studio-link-row">
+                Invite Us for an LGU / Partner Briefing
+                <span>Book Demo &rarr;</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section id="downloads">
       <div class="wrap">
         <div class="section-label">Get the app</div>
