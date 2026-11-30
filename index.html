@@ -949,6 +949,300 @@
       .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px; }
     }
 
+  
+    /* ---- ALISTO APP LIVE GPS CUSTOMER + CONTRACTOR SIMULATOR ---- */
+    section#live-simulator {
+      position: relative;
+      padding: 64px 0;
+      border-top: 1px solid rgba(52, 211, 153, 0.24);
+      background:
+        radial-gradient(ellipse at top center, rgba(16, 185, 129, 0.14), transparent 56%),
+        linear-gradient(180deg, #0d1628 0%, #08101f 100%);
+    }
+    section#live-simulator::before {
+      content: "";
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      width: min(680px, 86%); height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.65), rgba(56, 189, 248, 0.55), transparent);
+      pointer-events: none;
+    }
+    /* Keep crisp alternating section rhythm below #live-simulator */
+    section#verticals { background: #050912 !important; }
+    section#safety { background: linear-gradient(180deg, #0d1628 0%, #091120 100%) !important; }
+    section#downloads {
+      background:
+        radial-gradient(ellipse at top center, rgba(16, 185, 129, 0.13), transparent 56%),
+        #050912 !important;
+    }
+
+    .aa-emu-shell {
+      border-radius: 18px;
+      background: rgba(7, 11, 22, 0.94);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), 0 0 32px rgba(16, 185, 129, 0.12);
+      overflow: hidden;
+    }
+    .aa-emu-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 16px;
+      background: #0d1527;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .aa-emu-state-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 11px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem; font-weight: 700; letter-spacing: 0.06em;
+      color: #6ee7b7; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.44);
+    }
+    .aa-emu-state-pill.is-pending {
+      color: #fde68a; background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+    .aa-emu-state-pill.is-active {
+      color: #7dd3fc; background: rgba(2, 132, 199, 0.22);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+    .aa-emu-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+    .aa-emu-bar-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .aa-emu-btn {
+      padding: 7px 12px; border-radius: 9px; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: #101b33; color: #f8fafc;
+      transition: all 0.15s ease;
+    }
+    .aa-emu-btn:hover:not(:disabled) {
+      border-color: #38bdf8; background: rgba(2, 132, 199, 0.28); color: #fff;
+    }
+    .aa-emu-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .aa-emu-btn-emerald {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: rgba(52, 211, 153, 0.78); color: #fff;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.28);
+    }
+    .aa-emu-btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #6ee7b7;
+    }
+    .aa-emu-btn-cyan {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: rgba(56, 189, 248, 0.75); color: #fff;
+    }
+    .aa-emu-btn-red {
+      background: rgba(220, 38, 38, 0.2);
+      border-color: rgba(248, 113, 113, 0.55); color: #fecaca;
+    }
+    .aa-emu-btn-red:hover:not(:disabled) {
+      background: rgba(220, 38, 38, 0.36); color: #fff; border-color: #f87171;
+    }
+
+    .aa-emu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding: 16px;
+    }
+    .aa-emu-device {
+      position: relative;
+      border-radius: 14px;
+      background: #0a1120;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .aa-emu-device.is-live {
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
+    }
+    .aa-emu-dev-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px;
+      background: #0f192e;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; font-weight: 700; color: #e2e8f0;
+    }
+    .aa-emu-tag {
+      padding: 2px 8px; border-radius: 6px; font-size: 0.63rem;
+      background: rgba(56, 189, 248, 0.16); color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      white-space: nowrap;
+    }
+    .aa-emu-tag.emerald {
+      background: rgba(16, 185, 129, 0.18); color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .aa-emu-tag.amber {
+      background: rgba(245, 158, 11, 0.16); color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    .aa-emu-online-pill {
+      padding: 3px 9px; border-radius: 999px; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem; font-weight: 700;
+      color: #6ee7b7; background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.6);
+      transition: all 0.15s ease;
+    }
+    .aa-emu-online-pill.is-offline {
+      color: #fca5a5; background: rgba(220, 38, 38, 0.18);
+      border-color: rgba(248, 113, 113, 0.55);
+    }
+
+    .aa-emu-dev-body {
+      position: relative;
+      flex: 1;
+      padding: 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .aa-emu-phone-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem; color: #94a3b8;
+    }
+    .aa-emu-viewport {
+      position: relative;
+      width: 100%;
+      height: 186px;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #050912;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .aa-emu-viewport canvas {
+      width: 100%; height: 100%; display: block;
+    }
+    .aa-emu-ov-top,
+    .aa-emu-ov-bot {
+      position: absolute; left: 7px; right: 7px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      pointer-events: none;
+    }
+    .aa-emu-ov-top { top: 7px; }
+    .aa-emu-ov-bot { bottom: 7px; }
+    .aa-emu-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 6px;
+      background: rgba(5, 9, 18, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #f8fafc; white-space: nowrap;
+    }
+    .aa-emu-chip.emerald { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.52); }
+    .aa-emu-chip.cyan { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.52); }
+    .aa-emu-chip.amber { color: #fde68a; border-color: rgba(251, 191, 36, 0.55); }
+
+    /* Customer Service & Schedule Controls */
+    .aa-emu-sched-row {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    }
+    .aa-emu-sched-pill {
+      padding: 7px 9px; border-radius: 8px; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem; font-weight: 700;
+      background: #080d1a; color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      transition: all 0.15s ease;
+    }
+    .aa-emu-sched-pill.active {
+      background: rgba(2, 132, 199, 0.28); color: #ffffff;
+      border-color: #38bdf8;
+    }
+    .aa-emu-svc-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    }
+    .aa-emu-svc-pill {
+      padding: 8px 9px; border-radius: 9px; cursor: pointer; text-align: left;
+      background: #0b1325; color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      font-size: 0.74rem; font-weight: 600;
+      display: flex; flex-direction: column; gap: 2px;
+      transition: all 0.15s ease;
+    }
+    .aa-emu-svc-pill span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem; color: #94a3b8;
+    }
+    .aa-emu-svc-pill.active {
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.34), rgba(2, 132, 199, 0.2));
+      border-color: #34d399; color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.55);
+    }
+    .aa-emu-svc-pill.active span { color: #a7f3d0; }
+
+    /* Contractor Heads-Up Offer Card */
+    .aa-emu-offer-card {
+      padding: 11px 12px; border-radius: 11px;
+      background:
+        radial-gradient(circle at top right, rgba(251, 191, 36, 0.18), transparent 60%),
+        #0c162b;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      display: flex; flex-direction: column; gap: 8px;
+      min-height: 112px;
+      justify-content: center;
+    }
+    .aa-emu-offer-card.is-ringing {
+      border-color: #fbbf24;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.22);
+    }
+    .aa-emu-offer-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem; font-weight: 700; color: #fde68a;
+    }
+    .aa-emu-offer-title {
+      font-size: 0.86rem; font-weight: 700; color: #ffffff;
+    }
+    .aa-emu-offer-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem; color: #cbd5e1;
+    }
+    .aa-emu-offer-actions {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    }
+
+    .aa-emu-meta-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: 9px;
+      background: #070c18; border: 1px solid rgba(148, 163, 184, 0.18);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem; color: #cbd5e1;
+    }
+    .aa-emu-meta-row strong { color: #ffffff; text-align: right; }
+
+    .aa-emu-pro-actions {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+      margin-top: auto;
+    }
+    .aa-emu-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px;
+      background: #070b15;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; color: #94a3b8;
+    }
+
+    @media (max-width: 820px) {
+      .aa-emu-grid { grid-template-columns: 1fr; padding: 12px; }
+      .aa-emu-viewport { height: 170px; }
+    }
+    @media (max-width: 760px) {
+      section#live-simulator { padding: 46px 0; }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      section#live-simulator { padding: 34px 0; }
+      .aa-emu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px; }
+      .aa-emu-viewport { height: 142px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1020,6 +1314,7 @@
       </a>
 
       <nav class="nav-links">
+        <a href="#live-simulator">Live Demo</a>
         <a href="#verticals">Services</a>
         <a href="#safety">Safety</a>
         <a href="#downloads" class="nav-cta">Get the App</a>
@@ -1077,6 +1372,139 @@
     <!-- ================================================================
          SERVICE VERTICALS
          ================================================================ -->
+        <!-- ================================================================
+         INTERACTIVE CUSTOMER + CONTRACTOR LIVE GPS SIMULATOR
+         ================================================================ -->
+    <section id="live-simulator">
+      <div class="wrap">
+        <div class="section-label">Interactive Dispatch Sandbox</div>
+        <h2 class="section-title">Test Both Apps Live — Side by Side.</h2>
+        <p class="section-desc">
+          Pick a service on the Customer phone and place a booking. Accept it on the Contractor Drive HUD to watch real-time road-snapped GPS routing sync across both devices—or toggle the Contractor OFFLINE first to see continuous auto-dispatch catch waiting jobs the moment a pro comes online.
+        </p>
+
+        <div class="aa-emu-shell">
+          <div class="aa-emu-bar">
+            <span class="aa-emu-state-pill" id="aa-emu-global-pill">
+              <span class="aa-emu-dot"></span>
+              <span id="aa-emu-global-text">DISPATCH READY &bull; ANGELES CITY SANDBOX</span>
+            </span>
+            <div class="aa-emu-bar-btns">
+              <button type="button" class="aa-emu-btn aa-emu-btn-emerald" id="aa-emu-quick-demo">Run Quick Demo</button>
+              <button type="button" class="aa-emu-btn" id="aa-emu-reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="aa-emu-grid">
+            <!-- LEFT: ALISTO CUSTOMER APP -->
+            <div class="aa-emu-device" id="aa-emu-card-cust">
+              <div class="aa-emu-dev-head">
+                <span>ALISTO CUSTOMER</span>
+                <span class="aa-emu-tag emerald" id="aa-emu-cust-badge">VERIFIED PROS NEARBY</span>
+              </div>
+              <div class="aa-emu-dev-body">
+                <div class="aa-emu-phone-bar">
+                  <span id="aa-emu-clock">--:-- PHT</span>
+                  <span>ANGELES CITY &bull; GPS LOCK</span>
+                </div>
+
+                <div class="aa-emu-viewport">
+                  <canvas id="aa-emu-cust-map" width="440" height="205" aria-label="Alisto Customer Live GPS Map"></canvas>
+                  <div class="aa-emu-ov-top">
+                    <span class="aa-emu-chip emerald" id="aa-emu-cust-eta">Pro #042 Online &bull; 1.4 km</span>
+                    <span class="aa-emu-chip amber" id="aa-emu-cust-fare">PHP 850</span>
+                  </div>
+                  <div class="aa-emu-ov-bot">
+                    <span class="aa-emu-chip cyan" id="aa-emu-cust-status">PICKUP: BALIBAGO, ANGELES</span>
+                  </div>
+                </div>
+
+                <div class="aa-emu-sched-row" role="group" aria-label="Booking Schedule">
+                  <button type="button" class="aa-emu-sched-pill active" id="aa-emu-sched-now">Book Now</button>
+                  <button type="button" class="aa-emu-sched-pill" id="aa-emu-sched-later">Schedule Later (2:00 PM)</button>
+                </div>
+
+                <div class="aa-emu-svc-grid" id="aa-emu-svc-grid">
+                  <button type="button" class="aa-emu-svc-pill active" data-svc="Aircon Cleaning" data-fare="850">
+                    Aircon Cleaning<span>PHP 850 &bull; Verified Tech</span>
+                  </button>
+                  <button type="button" class="aa-emu-svc-pill" data-svc="Electrical Repair" data-fare="650">
+                    Electrical Repair<span>PHP 650 &bull; Licensed Pro</span>
+                  </button>
+                  <button type="button" class="aa-emu-svc-pill" data-svc="Plumbing Fix" data-fare="700">
+                    Plumbing Fix<span>PHP 700 &bull; Local Trade</span>
+                  </button>
+                  <button type="button" class="aa-emu-svc-pill" data-svc="Pabili Multi-Stop" data-fare="145">
+                    Pabili Multi-Stop<span>PHP 145 &bull; Errand Rider</span>
+                  </button>
+                </div>
+
+                <button type="button" class="aa-emu-btn aa-emu-btn-emerald" id="aa-emu-place-btn">
+                  Place Booking &bull; PHP 850
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT: ALISTO CONTRACTOR DRIVE HUD -->
+            <div class="aa-emu-device" id="aa-emu-card-pro">
+              <div class="aa-emu-dev-head">
+                <span>ALISTO CONTRACTOR &bull; DRIVE HUD</span>
+                <button type="button" class="aa-emu-online-pill" id="aa-emu-online-toggle" title="Toggle Contractor Online/Offline">
+                  ONLINE &bull; AUTO
+                </button>
+              </div>
+              <div class="aa-emu-dev-body">
+                <div class="aa-emu-phone-bar">
+                  <span id="aa-emu-hb-text">HEARTBEAT OK &bull; AUTO-DISPATCH ON</span>
+                  <span id="aa-emu-pro-wallet">TODAY: PHP 1,450</span>
+                </div>
+
+                <div class="aa-emu-viewport">
+                  <canvas id="aa-emu-pro-map" width="440" height="205" aria-label="Alisto Contractor Drive HUD Live GPS Map"></canvas>
+                  <div class="aa-emu-ov-top">
+                    <span class="aa-emu-chip cyan" id="aa-emu-pro-hud-status">DRIVE HUD STANDBY</span>
+                    <span class="aa-emu-chip" id="aa-emu-pro-layer">STREET</span>
+                  </div>
+                  <div class="aa-emu-ov-bot">
+                    <span class="aa-emu-chip emerald" id="aa-emu-pro-coords">15.14192, 120.58440</span>
+                    <span class="aa-emu-chip" id="aa-emu-pro-dist">1.4 km</span>
+                  </div>
+                </div>
+
+                <div class="aa-emu-offer-card" id="aa-emu-offer-card">
+                  <div class="aa-emu-offer-head">
+                    <span id="aa-emu-offer-kicker">LISTENING FOR NEARBY REQUESTS</span>
+                    <span id="aa-emu-offer-timer">READY</span>
+                  </div>
+                  <div class="aa-emu-offer-title" id="aa-emu-offer-title">No active job offer yet</div>
+                  <div class="aa-emu-offer-sub" id="aa-emu-offer-sub">Place a booking on the Customer app to trigger a heads-up offer.</div>
+                  <div class="aa-emu-offer-actions">
+                    <button type="button" class="aa-emu-btn aa-emu-btn-emerald" id="aa-emu-accept-btn" disabled>Accept Job</button>
+                    <button type="button" class="aa-emu-btn aa-emu-btn-red" id="aa-emu-reject-btn" disabled>Pass / Reject</button>
+                  </div>
+                </div>
+
+                <div class="aa-emu-meta-row">
+                  <span>DISPATCH LOCK</span>
+                  <strong id="aa-emu-lock-text">Single-Winner Mutual Exclusion Ready</strong>
+                </div>
+
+                <div class="aa-emu-pro-actions">
+                  <button type="button" class="aa-emu-btn" id="aa-emu-map-toggle">Map: Street</button>
+                  <button type="button" class="aa-emu-btn aa-emu-btn-cyan" id="aa-emu-complete-btn" disabled>Mark Job Complete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="aa-emu-foot">
+            <span>SIMULATION ONLY &bull; ZERO LIVE ORDERS OR CHARGES CREATED</span>
+            <span id="aa-emu-log">Ready — pick a service and tap Place Booking, or click Run Quick Demo.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="verticals">
       <div class="wrap">
         <div class="section-label">What you can book</div>
@@ -1357,6 +1785,500 @@
       var contBtn = document.querySelector(".dl-btn.contractor");
       if (contBtn) contBtn.addEventListener("click", function () { postEvent("DOWNLOAD_CONTRACTOR_APK"); });
     })();
+  </script>
+
+  <script>
+  /* Alisto App Synced Customer + Contractor Live GPS Drive HUD Simulator */
+  (() => {
+    const sec = document.getElementById('live-simulator');
+    const custCanvas = document.getElementById('aa-emu-cust-map');
+    const proCanvas = document.getElementById('aa-emu-pro-map');
+    if (!sec || !custCanvas || !proCanvas) return;
+
+    const custCtx = custCanvas.getContext('2d');
+    const proCtx = proCanvas.getContext('2d');
+
+    const globalPill = document.getElementById('aa-emu-global-pill');
+    const globalText = document.getElementById('aa-emu-global-text');
+    const logEl = document.getElementById('aa-emu-log');
+
+    const cardCust = document.getElementById('aa-emu-card-cust');
+    const cardPro = document.getElementById('aa-emu-card-pro');
+    const clockEl = document.getElementById('aa-emu-clock');
+
+    const custBadge = document.getElementById('aa-emu-cust-badge');
+    const custEta = document.getElementById('aa-emu-cust-eta');
+    const custFare = document.getElementById('aa-emu-cust-fare');
+    const custStatus = document.getElementById('aa-emu-cust-status');
+    const schedNowBtn = document.getElementById('aa-emu-sched-now');
+    const schedLaterBtn = document.getElementById('aa-emu-sched-later');
+    const svcBtns = Array.from(document.querySelectorAll('.aa-emu-svc-pill'));
+    const placeBtn = document.getElementById('aa-emu-place-btn');
+
+    const onlineToggle = document.getElementById('aa-emu-online-toggle');
+    const hbText = document.getElementById('aa-emu-hb-text');
+    const walletEl = document.getElementById('aa-emu-pro-wallet');
+    const proHudStatus = document.getElementById('aa-emu-pro-hud-status');
+    const proLayerTag = document.getElementById('aa-emu-pro-layer');
+    const proCoords = document.getElementById('aa-emu-pro-coords');
+    const proDist = document.getElementById('aa-emu-pro-dist');
+
+    const offerCard = document.getElementById('aa-emu-offer-card');
+    const offerKicker = document.getElementById('aa-emu-offer-kicker');
+    const offerTimerEl = document.getElementById('aa-emu-offer-timer');
+    const offerTitle = document.getElementById('aa-emu-offer-title');
+    const offerSub = document.getElementById('aa-emu-offer-sub');
+    const acceptBtn = document.getElementById('aa-emu-accept-btn');
+    const rejectBtn = document.getElementById('aa-emu-reject-btn');
+    const lockText = document.getElementById('aa-emu-lock-text');
+    const mapToggleBtn = document.getElementById('aa-emu-map-toggle');
+    const completeBtn = document.getElementById('aa-emu-complete-btn');
+
+    let stage = 'IDLE'; /* IDLE | OPEN_PENDING | OFFERED | EN_ROUTE | ARRIVED | COMPLETED */
+    let proOnline = true;
+    let mapMode = 'street';
+    let selectedSvc = 'Aircon Cleaning';
+    let selectedFare = 850;
+    let schedMode = 'NOW';
+    let proEarnings = 1450;
+    let offerCountdown = 15;
+    let offerInterval = null;
+    let tripStartMs = 0;
+    let lastCoordUiMs = 0;
+    let inView = true;
+
+    const customerPin = { x: 0.71, y: 0.34 };
+    const routePts = [
+      { x: 0.21, y: 0.74 },
+      { x: 0.43, y: 0.72 },
+      { x: 0.45, y: 0.36 },
+      { x: 0.71, y: 0.34 }
+    ];
+
+    function updateClock() {
+      if (!clockEl) return;
+      try {
+        const now = new Intl.DateTimeFormat('en-PH', {
+          timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(new Date());
+        clockEl.textContent = now + ' PHT';
+      } catch (_) {
+        clockEl.textContent = '14:00 PHT';
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    function setLog(msg) {
+      if (logEl) logEl.textContent = msg;
+    }
+
+    function stopOfferTimer() {
+      if (offerInterval) {
+        clearInterval(offerInterval);
+        offerInterval = null;
+      }
+    }
+
+    function formatPhp(n) {
+      return 'PHP ' + Number(n).toLocaleString('en-PH');
+    }
+
+    function updateUI() {
+      const isBusy = (stage === 'OPEN_PENDING' || stage === 'OFFERED' || stage === 'EN_ROUTE' || stage === 'ARRIVED');
+      globalPill.classList.toggle('is-pending', stage === 'OPEN_PENDING' || stage === 'OFFERED');
+      globalPill.classList.toggle('is-active', stage === 'EN_ROUTE' || stage === 'ARRIVED');
+
+      cardCust.classList.toggle('is-live', stage === 'EN_ROUTE' || stage === 'ARRIVED' || stage === 'COMPLETED');
+      cardPro.classList.toggle('is-live', proOnline && (stage === 'OFFERED' || stage === 'EN_ROUTE' || stage === 'ARRIVED'));
+      offerCard.classList.toggle('is-ringing', stage === 'OFFERED');
+
+      onlineToggle.classList.toggle('is-offline', !proOnline);
+      onlineToggle.textContent = proOnline ? 'ONLINE \u2022 AUTO' : 'OFFLINE';
+      hbText.textContent = proOnline ? 'HEARTBEAT OK \u2022 AUTO-DISPATCH ON' : 'OFFLINE \u2022 FGS TORN DOWN';
+      walletEl.textContent = 'TODAY: ' + formatPhp(proEarnings);
+
+      custFare.textContent = formatPhp(selectedFare);
+      acceptBtn.disabled = stage !== 'OFFERED';
+      rejectBtn.disabled = stage !== 'OFFERED';
+      completeBtn.disabled = stage !== 'ARRIVED';
+
+      if (stage === 'IDLE') {
+        globalText.textContent = 'DISPATCH READY \u2022 ANGELES CITY SANDBOX';
+        custBadge.textContent = proOnline ? 'VERIFIED PROS NEARBY' : '0 PROS ONLINE';
+        custEta.textContent = proOnline ? 'Pro #042 Online \u2022 1.4 km' : 'Waiting for online contractor';
+        custStatus.textContent = schedMode === 'NOW' ? 'PICKUP: BALIBAGO, ANGELES' : 'SCHEDULED: TODAY 2:00 PM';
+        placeBtn.disabled = false;
+        placeBtn.textContent = (schedMode === 'NOW' ? 'Place Booking \u2022 ' : 'Schedule Booking \u2022 ') + formatPhp(selectedFare);
+
+        proHudStatus.textContent = proOnline ? 'DRIVE HUD STANDBY' : 'OFFLINE \u2022 NOT TRACKING';
+        proDist.textContent = '1.4 km';
+        offerKicker.textContent = proOnline ? 'LISTENING FOR NEARBY REQUESTS' : 'CONTRACTOR OFFLINE';
+        offerTimerEl.textContent = proOnline ? 'READY' : 'PAUSED';
+        offerTitle.textContent = proOnline ? 'No active job offer yet' : 'Go ONLINE to receive offers';
+        offerSub.textContent = proOnline
+          ? 'Place a booking on the Customer app to trigger a heads-up offer.'
+          : 'Tap the OFFLINE pill above to reconnect auto-dispatch.';
+        lockText.textContent = 'Single-Winner Mutual Exclusion Ready';
+      } else if (stage === 'OPEN_PENDING') {
+        globalText.textContent = 'OPEN_PENDING \u2022 QUEUED FOR AUTO-DISPATCH';
+        custBadge.textContent = 'SEARCHING PROS';
+        custEta.textContent = 'Queued \u2022 Waiting for Online Pro';
+        custStatus.textContent = 'IDEMPOTENCY KEY LOCKED';
+        placeBtn.disabled = true;
+        placeBtn.textContent = 'Waiting for Contractor...';
+
+        proHudStatus.textContent = 'OFFLINE \u2022 1 WAITING JOB';
+        offerKicker.textContent = 'QUEUED OPEN_PENDING BOOKING';
+        offerTimerEl.textContent = 'OFFLINE';
+        offerTitle.textContent = 'Tap OFFLINE pill to go ONLINE';
+        offerSub.textContent = 'Continuous auto-dispatch will immediately push the waiting ' + selectedSvc + ' job.';
+        lockText.textContent = 'Queued in Open Pool (No Double-Booking)';
+      } else if (stage === 'OFFERED') {
+        globalText.textContent = 'HEADS-UP OFFER SENT \u2022 LEASE ACTIVE';
+        custBadge.textContent = 'PRO #042 NOTIFIED';
+        custEta.textContent = 'Waiting for Pro #042 to accept';
+        custStatus.textContent = selectedSvc.toUpperCase() + ' \u2022 ' + (schedMode === 'NOW' ? 'BOOK NOW' : '2:00 PM');
+        placeBtn.disabled = true;
+        placeBtn.textContent = 'Offer Sent to Pro #042...';
+
+        proHudStatus.textContent = 'INCOMING HEADS-UP OFFER';
+        offerKicker.textContent = schedMode === 'NOW' ? 'NEW JOB OFFER \u2022 BOOK NOW' : 'SCHEDULED OFFER \u2022 2:00 PM';
+        offerTimerEl.textContent = offerCountdown + 's LEASE';
+        offerTitle.textContent = selectedSvc + ' \u2022 ' + formatPhp(selectedFare);
+        offerSub.textContent = 'Pickup: Balibago, Angeles City \u2022 1.4 km away';
+        lockText.textContent = '15s Exclusive Lease Held by Pro #042';
+      } else if (stage === 'EN_ROUTE') {
+        globalText.textContent = 'ASSIGNED \u2022 LIVE GPS DRIVE HUD SYNCED';
+        custBadge.textContent = 'PRO #042 EN ROUTE';
+        custStatus.textContent = 'LIVE TRACKING \u2022 ' + selectedSvc.toUpperCase();
+        placeBtn.disabled = true;
+        placeBtn.textContent = 'Pro #042 On The Way';
+
+        proHudStatus.textContent = 'NAVIGATING TO CUSTOMER PIN';
+        offerKicker.textContent = 'ACTIVE ASSIGNMENT \u2022 LOCKED';
+        offerTimerEl.textContent = 'EN ROUTE';
+        offerTitle.textContent = selectedSvc + ' (' + formatPhp(selectedFare) + ')';
+        offerSub.textContent = 'Live GPS synced to Customer screen along road corridor.';
+        lockText.textContent = 'Assigned to Pro #042 (409 Conflict Guard Active)';
+      } else if (stage === 'ARRIVED') {
+        globalText.textContent = 'PRO #042 ARRIVED AT CUSTOMER PIN';
+        custBadge.textContent = 'PRO ARRIVED';
+        custEta.textContent = 'Pro #042 Arrived at Pin';
+        custStatus.textContent = 'SERVICE IN PROGRESS';
+        placeBtn.disabled = true;
+        placeBtn.textContent = 'Pro #042 On Site';
+
+        proHudStatus.textContent = 'ARRIVED AT PICKUP PIN';
+        proDist.textContent = '0.0 km';
+        offerKicker.textContent = 'ON SITE \u2022 READY TO SETTLE';
+        offerTimerEl.textContent = 'ARRIVED';
+        offerTitle.textContent = 'Tap Mark Job Complete to finish';
+        offerSub.textContent = 'Customer & contractor wallets settle automatically on completion.';
+        lockText.textContent = 'Arrived • Ready for Completion Settlement';
+      } else {
+        globalText.textContent = 'JOB COMPLETED \u2022 WALLET SETTLED';
+        custBadge.textContent = 'COMPLETED';
+        custEta.textContent = 'Completed \u2022 ' + formatPhp(selectedFare) + ' Paid';
+        custStatus.textContent = 'BOOK ANOTHER SERVICE ANYTIME';
+        placeBtn.disabled = false;
+        placeBtn.textContent = 'Book Again \u2022 ' + formatPhp(selectedFare);
+
+        proHudStatus.textContent = 'JOB SETTLED \u2022 BACK ON AUTO';
+        offerKicker.textContent = 'SETTLEMENT COMPLETE';
+        offerTimerEl.textContent = '+' + formatPhp(selectedFare);
+        offerTitle.textContent = 'Earnings credited to Today total';
+        offerSub.textContent = 'Slot auto-released — ready for next nearby customer request.';
+        lockText.textContent = 'Assignment Slot Released Cleanly';
+      }
+
+      svcBtns.forEach(b => { b.disabled = isBusy; });
+      schedNowBtn.disabled = isBusy;
+      schedLaterBtn.disabled = isBusy;
+    }
+
+    function presentOffer() {
+      stopOfferTimer();
+      stage = 'OFFERED';
+      offerCountdown = 15;
+      setLog('Heads-up offer pushed to Pro #042 (' + selectedSvc + ', ' + formatPhp(selectedFare) + '). Tap Accept Job on the right.');
+      updateUI();
+      offerInterval = setInterval(() => {
+        if (stage !== 'OFFERED') {
+          stopOfferTimer();
+          return;
+        }
+        offerCountdown -= 1;
+        offerTimerEl.textContent = Math.max(0, offerCountdown) + 's LEASE';
+        if (offerCountdown <= 0) {
+          stopOfferTimer();
+          stage = 'IDLE';
+          setLog('15s offer lease expired cleanly — ready to re-dispatch.');
+          updateUI();
+        }
+      }, 1000);
+    }
+
+    function startBooking() {
+      if (stage !== 'IDLE' && stage !== 'COMPLETED') return;
+      placeBtn.disabled = true;
+      placeBtn.textContent = 'Placing Booking...';
+      setLog('Generating idempotency key and locking customer booking request...');
+      setTimeout(() => {
+        if (proOnline) {
+          presentOffer();
+        } else {
+          stage = 'OPEN_PENDING';
+          setLog('Booking queued in OPEN_PENDING — toggle Contractor ONLINE to watch continuous auto-dispatch catch it!');
+          updateUI();
+        }
+      }, 320);
+    }
+
+    function resetSim() {
+      stopOfferTimer();
+      stage = 'IDLE';
+      setLog('Simulator reset — pick a service and tap Place Booking.');
+      updateUI();
+    }
+
+    svcBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        svcBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSvc = btn.dataset.svc || 'Aircon Cleaning';
+        selectedFare = Number(btn.dataset.fare || 850);
+        if (stage === 'COMPLETED') stage = 'IDLE';
+        updateUI();
+      });
+    });
+
+    schedNowBtn.addEventListener('click', () => {
+      schedMode = 'NOW';
+      schedNowBtn.classList.add('active');
+      schedLaterBtn.classList.remove('active');
+      updateUI();
+    });
+    schedLaterBtn.addEventListener('click', () => {
+      schedMode = 'LATER';
+      schedLaterBtn.classList.add('active');
+      schedNowBtn.classList.remove('active');
+      updateUI();
+    });
+
+    placeBtn.addEventListener('click', startBooking);
+
+    onlineToggle.addEventListener('click', () => {
+      if (stage === 'EN_ROUTE' || stage === 'ARRIVED') {
+        setLog('Finish the active job before toggling Contractor OFFLINE.');
+        return;
+      }
+      proOnline = !proOnline;
+      if (!proOnline && stage === 'OFFERED') {
+        stopOfferTimer();
+        stage = 'OPEN_PENDING';
+        setLog('Pro #042 went OFFLINE — offer lease dropped; booking returned to OPEN_PENDING.');
+        updateUI();
+        return;
+      }
+      if (proOnline && stage === 'OPEN_PENDING') {
+        setLog('Pro #042 came ONLINE — continuous auto-dispatch matched waiting OPEN_PENDING job!');
+        presentOffer();
+        return;
+      }
+      setLog(proOnline
+        ? 'Pro #042 is ONLINE • AUTO with 30s presence heartbeat active.'
+        : 'Pro #042 went OFFLINE — try placing a Customer booking now to see OPEN_PENDING queue behavior.');
+      updateUI();
+    });
+
+    acceptBtn.addEventListener('click', () => {
+      if (stage !== 'OFFERED') return;
+      stopOfferTimer();
+      stage = 'EN_ROUTE';
+      tripStartMs = performance.now();
+      setLog('Pro #042 accepted! Live road-snapped GPS tracking synced across Customer & Contractor HUD.');
+      updateUI();
+    });
+
+    rejectBtn.addEventListener('click', () => {
+      if (stage !== 'OFFERED') return;
+      stopOfferTimer();
+      stage = 'IDLE';
+      setLog('Pro #042 passed on the offer — single-winner slot kept clean.');
+      updateUI();
+    });
+
+    completeBtn.addEventListener('click', () => {
+      if (stage !== 'ARRIVED') return;
+      proEarnings += selectedFare;
+      stage = 'COMPLETED';
+      setLog('Job completed! ' + formatPhp(selectedFare) + ' settled and contractor slot released.');
+      updateUI();
+    });
+
+    mapToggleBtn.addEventListener('click', () => {
+      mapMode = (mapMode === 'street') ? 'satellite' : 'street';
+      const lbl = mapMode === 'street' ? 'Street' : 'Satellite';
+      mapToggleBtn.textContent = 'Map: ' + lbl;
+      proLayerTag.textContent = lbl.toUpperCase();
+    });
+
+    document.getElementById('aa-emu-quick-demo').addEventListener('click', () => {
+      stopOfferTimer();
+      proOnline = true;
+      stage = 'IDLE';
+      updateUI();
+      startBooking();
+    });
+    document.getElementById('aa-emu-reset').addEventListener('click', resetSim);
+
+    function sampleRoute(pts, progress) {
+      const p = Math.max(0, Math.min(1, progress));
+      const segs = [];
+      let total = 0;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const dx = pts[i + 1].x - pts[i].x;
+        const dy = pts[i + 1].y - pts[i].y;
+        const len = Math.hypot(dx, dy);
+        segs.push({ a: pts[i], b: pts[i + 1], len, angle: Math.atan2(dy, dx) });
+        total += len;
+      }
+      let target = p * total;
+      for (const s of segs) {
+        if (target <= s.len || s === segs[segs.length - 1]) {
+          const t = s.len ? Math.min(1, target / s.len) : 1;
+          return {
+            x: s.a.x + (s.b.x - s.a.x) * t,
+            y: s.a.y + (s.b.y - s.a.y) * t,
+            angle: s.angle
+          };
+        }
+        target -= s.len;
+      }
+      return { x: pts[0].x, y: pts[0].y, angle: 0 };
+    }
+
+    function drawMap(ctx, w, h, now, isSat, proPos, showRoute) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = isSat ? '#0d1a19' : '#091121';
+      ctx.fillRect(0, 0, w, h);
+
+      /* City blocks */
+      ctx.fillStyle = isSat ? 'rgba(34, 72, 54, 0.36)' : 'rgba(20, 34, 60, 0.56)';
+      [
+        [0.05, 0.1, 0.24, 0.2], [0.5, 0.1, 0.16, 0.18], [0.78, 0.12, 0.17, 0.22],
+        [0.08, 0.46, 0.28, 0.2], [0.52, 0.45, 0.22, 0.22], [0.78, 0.5, 0.16, 0.28]
+      ].forEach(([rx, ry, rw, rh]) => ctx.fillRect(rx * w, ry * h, rw * w, rh * h));
+
+      /* Arterial roads (Angeles corridor look) */
+      ctx.strokeStyle = isSat ? 'rgba(226, 232, 240, 0.34)' : 'rgba(148, 163, 184, 0.28)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0.36 * h); ctx.lineTo(w, 0.33 * h);
+      ctx.moveTo(0, 0.74 * h); ctx.lineTo(w, 0.71 * h);
+      ctx.moveTo(0.44 * w, 0); ctx.lineTo(0.42 * w, h);
+      ctx.moveTo(0.72 * w, 0); ctx.lineTo(0.70 * w, h);
+      ctx.stroke();
+
+      /* Road-snapped route polyline */
+      if (showRoute) {
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.88)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        routePts.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x * w, pt.y * h);
+          else ctx.lineTo(pt.x * w, pt.y * h);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      /* Customer Pin */
+      const cx = customerPin.x * w;
+      const cy = customerPin.y * h;
+      const pulseR = 7 + ((now / 42) % 15);
+      ctx.strokeStyle = 'rgba(56, 189, 248, ' + Math.max(0, 0.82 - pulseR / 24) + ')';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, pulseR, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(cx, cy, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 8.5px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('CUSTOMER', cx, cy - 10);
+
+      /* Contractor Directional Chevron */
+      const px = proPos.x * w;
+      const py = proPos.y * h;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(proPos.angle);
+      ctx.fillStyle = proOnline ? '#34d399' : '#94a3b8';
+      ctx.strokeStyle = '#050912';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(9, 0);
+      ctx.lineTo(-6, -6);
+      ctx.lineTo(-3, 0);
+      ctx.lineTo(-6, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = proOnline ? '#a7f3d0' : '#94a3b8';
+      ctx.font = '700 8.5px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(proOnline ? 'PRO #042' : 'PRO (OFFLINE)', px, py - 11);
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      inView = entries.some(e => e.isIntersecting);
+    }, { threshold: 0.05 });
+    io.observe(sec);
+
+    function tick(now) {
+      if (inView) {
+        let prog = 0;
+        if (stage === 'EN_ROUTE') {
+          const elapsed = Math.max(0, (now - tripStartMs) / 1000);
+          prog = Math.min(1, elapsed / 9);
+          const remSec = Math.max(0, Math.ceil(9 - elapsed));
+          const remKm = Math.max(0, 1.4 * (1 - prog)).toFixed(1);
+          if (prog >= 1) {
+            stage = 'ARRIVED';
+            setLog('Pro #042 arrived at pickup pin! Tap Mark Job Complete on Contractor HUD to settle.');
+            updateUI();
+          } else {
+            custEta.textContent = 'Pro #042 ETA ' + remSec + 's \u2022 ' + remKm + ' km';
+            proDist.textContent = remKm + ' km';
+          }
+        } else if (stage === 'ARRIVED' || stage === 'COMPLETED') {
+          prog = 1;
+        }
+
+        const proPos = sampleRoute(routePts, prog);
+        if (now - lastCoordUiMs > 280) {
+          lastCoordUiMs = now;
+          const lat = (15.14192 + (0.74 - proPos.y) * 0.012).toFixed(5);
+          const lng = (120.58440 + (proPos.x - 0.21) * 0.014).toFixed(5);
+          proCoords.textContent = lat + ', ' + lng;
+        }
+
+        const showRoute = (stage === 'OFFERED' || stage === 'EN_ROUTE' || stage === 'ARRIVED');
+        drawMap(custCtx, custCanvas.width, custCanvas.height, now, false, proPos, showRoute);
+        drawMap(proCtx, proCanvas.width, proCanvas.height, now, mapMode === 'satellite', proPos, showRoute);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    updateUI();
+    requestAnimationFrame(tick);
+  })();
   </script>
 </body>
 </html>
